@@ -30,9 +30,9 @@ th,td{border:1px solid var(--bd);padding:5px 6px;text-align:right;white-space:no
 <div class="hd">
 <h1>राजस्थान कर्मचारी एरियर शीट</h1>
 <p class="s">प्रोबेशन (फिक्स पे → पूर्ण वेतन), पे फिक्सेशन, ACP, MACP, DPC (पदोन्नति) – सभी के लिए एरियर गणना</p></div>
-<div class="np row" style="margin:0 0 10px"><button id="tb1" onclick="tab(1)">ऑटो (Excel जैसा)</button><button id="tb2" class="o" onclick="tab(2)">मैन्युअल</button></div>
+<div class="np row" style="margin:0 0 10px"><button id="tb1" onclick="tab(1)">ऑटो)</button><button id="tb2" class="o" onclick="tab(2)">मैन्युअल</button></div>
 <div id="auto">
-<div class="c np"><b>ऑटो मोड</b><p class="n">Excel शीट की तरह: DA, HRA, 3% वेतन वृद्धि (जुलाई), NPS/GPF, राज्य बीमा, RGHS अपने आप जुड़ते हैं।</p>
+<div class="c np"><b>ऑटो मोड</b><p class="n">  DA, HRA, 3% वेतन वृद्धि (जुलाई), NPS/GPF, राज्य बीमा, RGHS अपने आप जुड़ते हैं।</p>
 <div class="g">
 <div class="f"><label>कर्मचारी का नाम</label><input id="a_nm"></div>
 <div><label>एरियर शुरू होने की तारीख</label><input id="a_st" type="date" value="2017-01-20"></div>
@@ -53,7 +53,7 @@ th,td{border:1px solid var(--bd);padding:5px 6px;text-align:right;white-space:no
 <div class="f"><label>DA बदलाव (माह:दर, अल्पविराम से अलग) – 2025 के बाद की दरें सरकारी आदेश से भरें</label><input id="a_da" value="2025-01:55"></div>
 </div>
 <div class="row np"><button onclick="aCalc()">गणना करें</button></div></div>
-<div class="c" id="ares" style="display:none"><div class="po" id="phd"></div><p class="n np">🖨️ प्रिंट / PDF: पेज के ऊपर Export → PDF चुनें। प्रिंट में सिर्फ़ परिणाम आएगा।</p><div class="rt"><b>कुल एरियर</b><span class="tot" id="agt"></span></div><div class="sum" id="asm"></div><div class="sc" style="margin-top:10px"><table id="amt"></table></div><p class="n">Excel के अनुसार कोरोना कटौती और GPF-2004 की विशेष स्थितियाँ इसमें शामिल नहीं हैं। भुगतान से पहले DDO/कोषालय से जाँच करवाएँ।</p></div>
+<div class="c" id="ares" style="display:none"><div class="po" id="phd"></div><p class="n np">🖨️ प्रिंट / PDF: पेज के ऊपर Export → PDF चुनें। प्रिंट में सिर्फ़ परिणाम आएगा।</p><div class="rt"><b>कुल एरियर</b><span class="tot" id="agt"></span></div><div class="sum" id="asm"></div><div class="sc" style="margin-top:10px"><table id="amt"></table></div><p class="n"> कोरोना कटौती और GPF-2004 की विशेष स्थितियाँ इसमें शामिल नहीं हैं। भुगतान से पहले DDO/कोषालय से जाँच करवाएँ।</p></div>
 </div>
 <div id="man">
 <div class="c">
