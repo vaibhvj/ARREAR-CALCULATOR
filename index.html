@@ -2,176 +2,198 @@
 <html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>राजस्थान एरियर शीट कैलकुलेटर</title>
+<meta name="claude:search" content="Hindi mobile calculator for Rajasthan government employees' salary arrears: probation, fixation, ACP, MACP, DPC. Enter due and drawn pay periods with DA and HRA; it builds a month-wise arrear sheet in the standard office format with GPF 2004, RGHS and income tax deductions, ready to save as PDF. Includes the Rajasthan pay matrix (levels L-1 to L-24) to pick basic pay by level and cell. Can download the sheet as a PDF file. Also called arrear sheet maker or arrear calculator.">
 <style>
 :root{--bg:#eef2f9;--card:#fff;--tx:#17203a;--mu:#55627a;--pr:#4338ca;--ac:#0d9488;--bd:#d5dcea;--ok:#047857;--hd1:#312e81;--hd2:#0e7490;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--tx:#e6ecf8;--mu:#9fb0cc;--pr:#7c8cf8;--ac:#2dd4bf;--bd:#27344d;--ok:#34d399;--hd1:#1e1b4b;--hd2:#134e4a}}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Devanagari","Mangal",sans-serif;font-size:15px;line-height:1.45}
-.w{max-width:760px;margin:0 auto;padding:12px}
-h1{font-size:19px;margin:6px 0 2px}p.s{color:var(--mu);margin:0 0 10px;font-size:13px}
-.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.w{max-width:820px;margin:0 auto;padding:12px}
+.hd{position:relative;background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+.hd h1{font-size:19px;margin:0 0 2px;padding-right:110px}.hd p{margin:0;color:#d5e3ff;font-size:13px}
+.mn{position:absolute;top:10px;right:10px}
+.mb{background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.5)!important;padding:7px 10px;font-size:13px}
+.dd{display:none;position:absolute;right:0;top:38px;min-width:190px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.2);z-index:5;overflow:hidden}
+.dd.on{display:block}.dd a{display:block;padding:11px 14px;color:var(--pr);text-decoration:none;font-weight:600}
+.c{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--ac);border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,30,60,.08)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f{grid-column:1/-1}
 label{display:block;font-size:12px;color:var(--mu);margin-bottom:2px}
 input,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:15px}
-.f{grid-column:1/-1}
-button{border:0;border-radius:8px;padding:10px 14px;font-size:14px;background:var(--pr);color:#fff;cursor:pointer}
+button{border:0;border-radius:8px;padding:10px 14px;font-size:14px;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--pr),var(--ac))}
 button.o{background:transparent;color:var(--pr);border:1px solid var(--pr)}button.d{background:#c0392b}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .rt{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.rt b{font-size:14px}
 .tot{font-size:20px;color:var(--ok);font-weight:700}
-.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
-th,td{border:1px solid var(--bd);padding:5px 6px;text-align:right;white-space:nowrap}th{background:var(--bg)}td:first-child,th:first-child{text-align:left}
-.n{font-size:12px;color:var(--mu)}
-.sum div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--bd)}
-.hd{background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;border-radius:14px;padding:14px 14px 10px;margin-bottom:12px}.hd h1{margin:0 0 2px;color:#fff}.hd p.s{color:#d5e3ff;margin:0}.c{border-top:3px solid var(--ac);box-shadow:0 1px 3px rgba(20,30,60,.08)}button{background:linear-gradient(135deg,var(--pr),var(--ac))}th{background:var(--hd1);color:#fff}.po{display:none}.ft{text-align:center;margin:16px 0 8px;padding:12px;border-radius:12px;background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;font-size:13px}.ft b{font-size:14px}.ft span{opacity:.85;font-size:11px}
-@media print{body{background:#fff;color:#000}.np{display:none}.po{display:block;font-weight:700;margin-bottom:6px}#rows{display:none}.hd,.ft{background:none;color:#000;border:1px solid #999}.hd h1,.hd p.s,.ft span{color:#000}th{background:#eee;color:#000}.c{box-shadow:none;border-top:0}.sc{overflow:visible}table{min-width:0;font-size:10px}th,td{padding:3px 4px}.c{border:0;padding:0}:root{--bg:#fff;--card:#fff;--tx:#000;--mu:#333;--bd:#999;--ok:#000}}
+.n{font-size:12px;color:var(--mu);margin:6px 0 0}
+.sum div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--bd)}
+.sw{display:none}.sw.on{display:block}
+.sc{overflow-x:auto}
+.sh{background:#fff;color:#000;padding:10px;border-radius:8px;border:1px solid var(--bd)}
+.sh .t{text-align:center;font-weight:700;font-size:15px}.sh .t2{text-align:center;font-weight:700;font-size:13px;margin-bottom:6px}
+.sh .m{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:12px;font-weight:700;margin:4px 0}
+.sh table{border-collapse:collapse;width:100%;min-width:980px;font-size:11px}
+.sh th,.sh td{border:1px solid #333;padding:3px 4px;text-align:center;white-space:nowrap}.sh th{background:#e8ecf5;font-size:10px}
+.sh .sg{display:flex;justify-content:flex-end;margin-top:36px;font-size:12px;font-weight:700;text-align:center}
+.ft{text-align:center;margin:16px 0 8px;padding:12px;border-radius:12px;background:linear-gradient(135deg,var(--hd1),var(--hd2));color:#fff;font-size:13px}.ft b{font-size:14px}.ft span{opacity:.85;font-size:11px}
+.pmt{border-collapse:collapse;font-size:11px;min-width:1500px}.pmt th,.pmt td{border:1px solid var(--bd);padding:3px 5px;text-align:right;white-space:nowrap}.pmt th{background:var(--hd1);color:#fff}.pmt td:first-child,.pmt th:first-child{text-align:center;position:sticky;left:0;background:var(--bg);color:var(--tx);font-weight:700}.pmt th:first-child{background:var(--hd1);color:#fff}details summary{cursor:pointer}.pm{margin-top:6px;gap:6px}.pm select{font-size:13px;padding:7px 4px}
+.pdfx{position:fixed;left:-10000px;top:0;width:1400px;padding:16px}.pdfx table{min-width:0;font-size:13px}
+.qt{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}.qt th,.qt td{border:1px solid var(--bd);padding:5px 6px;text-align:right;white-space:nowrap}.qt th{background:var(--hd1);color:#fff}.qt td:first-child,.qt th:first-child{text-align:left}
+@page{size:A4 landscape;margin:8mm}
+@media print{body{background:#fff;color:#000}.np{display:none!important}.sh{border:0;padding:0}.sc{overflow:visible}.sh table{min-width:0;font-size:9px}.sh th,.sh td{padding:2px 3px}.ft{background:none;color:#000;border:1px solid #999}.ft span{color:#000}}
 </style></head><body><div class="w">
-<div class="hd">
-<h1>राजस्थान कर्मचारी एरियर शीट</h1>
-<p class="s">प्रोबेशन (फिक्स पे → पूर्ण वेतन), पे फिक्सेशन, ACP, MACP, DPC (पदोन्नति) – सभी के लिए एरियर गणना</p></div>
-<div class="np row" style="margin:0 0 10px"><button id="tb1" onclick="tab(1)">ऑटो)</button><button id="tb2" class="o" onclick="tab(2)">मैन्युअल</button></div>
-<div id="auto">
-<div class="c np"><b>ऑटो मोड</b><p class="n">  DA, HRA, 3% वेतन वृद्धि (जुलाई), NPS/GPF, राज्य बीमा, RGHS अपने आप जुड़ते हैं।</p>
-<div class="g">
-<div class="f"><label>कर्मचारी का नाम</label><input id="a_nm"></div>
-<div><label>एरियर शुरू होने की तारीख</label><input id="a_st" type="date" value="2017-01-20"></div>
-<div><label>एरियर किस माह तक</label><input id="a_en" type="month" value="2025-12"></div>
-<div><label>पूर्व में मिला वेतन</label><select id="a_dr"><option value="fix">फिक्स पे</option><option value="reg">नियमित वेतन</option></select></div>
-<div><label>फिक्स पे (₹)</label><input id="a_fx" type="number" value="23700"></div>
-<div><label>नियमित वेतन आहरित (₹)</label><input id="a_rg" type="number" value="45100"></div>
-<div><label>नवीन निर्धारित वेतन (₹)</label><input id="a_nw" type="number" value="46500"></div>
-<div><label>जुलाई 2021 से पूर्व HRA दर</label><select id="a_hr"><option value="8">8%</option><option value="16">16%</option><option value="0">HRA नहीं</option></select></div>
-<div><label>पेंशन योजना</label><select id="a_gp"><option value="N">NPS (10%)</option><option value="G">GPF (नियत राशि)</option></select></div>
-<div><label>GPF देय / आहरित राशि (₹)</label><div class="g"><input id="a_gd" type="number" value="0"><input id="a_gw" type="number" value="0"></div></div>
-<div><label>राज्य बीमा कटौती</label><select id="a_si"><option value="N">नहीं</option><option value="Y">हाँ</option></select></div>
-<div><label>SI देय / आहरित प्रीमियम (₹)</label><div class="g"><input id="a_sd" type="number" value="0"><input id="a_sw" type="number" value="0"></div></div>
-<div><label>बीच में वेतन बदला (फिक्सेशन/ACP/DPC)</label><select id="a_cg"><option value="N">नहीं</option><option value="Y">हाँ</option></select></div>
-<div><label>बदलाव का माह / नया वेतन (₹)</label><div class="g"><input id="a_cm" type="month" value="2024-08"><input id="a_cp" type="number" value="0"></div></div>
-<div><label>RGHS कटौती</label><select id="a_rh"><option value="Y">हाँ</option><option value="N">नहीं</option></select></div>
-<div><label>इनकम टैक्स %</label><input id="a_tx" type="number" value="0"></div>
-<div class="f"><label>DA बदलाव (माह:दर, अल्पविराम से अलग) – 2025 के बाद की दरें सरकारी आदेश से भरें</label><input id="a_da" value="2025-01:55"></div>
-</div>
-<div class="row np"><button onclick="aCalc()">गणना करें</button></div></div>
-<div class="c" id="ares" style="display:none"><div class="po" id="phd"></div><p class="n np">🖨️ प्रिंट / PDF: पेज के ऊपर Export → PDF चुनें। प्रिंट में सिर्फ़ परिणाम आएगा।</p><div class="rt"><b>कुल एरियर</b><span class="tot" id="agt"></span></div><div class="sum" id="asm"></div><div class="sc" style="margin-top:10px"><table id="amt"></table></div><p class="n"> कोरोना कटौती और GPF-2004 की विशेष स्थितियाँ इसमें शामिल नहीं हैं। भुगतान से पहले DDO/कोषालय से जाँच करवाएँ।</p></div>
-</div>
-<div id="man">
-<div class="c">
-<div class="g">
-<div class="f"><label>एरियर का प्रकार</label>
-<select id="typ"><option>प्रोबेशन समाप्ति (फिक्स पे से पूर्ण वेतन)</option><option>पे फिक्सेशन</option><option>ACP</option><option>MACP</option><option>DPC (पदोन्नति)</option><option>वार्षिक वेतन वृद्धि</option><option>अन्य</option></select></div>
-<div class="f"><label>कर्मचारी का नाम</label><input id="nm"></div>
-<div><label>पदनाम</label><input id="dg"></div>
-<div><label>कार्यालय</label><input id="of"></div>
-<div><label>SR / PPO / Employee ID</label><input id="id"></div>
-<div><label>NPS/GPF कटौती (% बेसिक+DA पर)</label><input id="nps" type="number" value="0" min="0" step="0.5"></div>
+<div class="hd np"><h1>राजस्थान कर्मचारी एरियर शीट</h1><p>प्रोबेशन, पे फिक्सेशन, ACP, MACP, DPC – एरियर गणना और प्रिंट शीट</p>
+<div class="mn"><button class="mb" id="mbtn" onclick="tm()" aria-expanded="false">☰ और टूल्स</button>
+<div class="dd" id="dd"><a href="https://vaibhvj.github.io/INCOME-TAX-CALULATOR/" target="_blank" rel="noopener noreferrer">आयकर गणना प्रपत्र</a></div></div></div>
+
+<div class="c np"><div class="g">
+<div class="f"><label>एरियर का प्रकार</label><select id="typ" onchange="applyFixed()"><option>प्रोबेशन समाप्ति (फिक्स पे से पूर्ण वेतन)</option><option>पे फिक्सेशन</option><option>ACP</option><option>MACP</option><option>DPC (पदोन्नति)</option><option>वार्षिक वेतन वृद्धि</option><option>अन्य</option></select></div>
+<div class="f"><label>कार्यालय का नाम (Office of the ...)</label><input id="of" placeholder="GOVT SENIOR SECONDARY SCHOOL RATADIYA"></div>
+<div><label>कर्मचारी का नाम</label><input id="nm"></div>
+<div><label>पदनाम (Post)</label><input id="dg"></div>
+<div><label>पे लेवल (Pay Level)</label><select id="pl" onchange="applyFixed()"><option value="">चुनें</option><option>L-1</option><option>L-2</option><option>L-3</option><option>L-4</option><option>L-5</option><option>L-6</option><option>L-7</option><option>L-8</option><option>L-9</option><option>L-10</option><option>L-11</option><option>L-12</option><option>L-13</option><option>L-14</option><option>L-15</option><option>L-16</option><option>L-17</option><option>L-18</option><option>L-19</option><option>L-20</option><option>L-21</option><option>L-22</option><option>L-23</option><option>L-24</option></select></div>
+<div><label>दिनांक</label><input id="dt" type="date"></div>
+<div><label>GPF 2004 देय (₹/माह)</label><input id="gd" type="number" value="0"></div>
+<div><label>GPF 2004 आहरित (₹/माह)</label><input id="gw" type="number" value="0"></div>
+<div><label>RGHS देय (₹/माह)</label><input id="rd" type="number" value="0"></div>
+<div><label>RGHS आहरित (₹/माह)</label><input id="rw" type="number" value="0"></div>
+<div><label>अन्य कटौती (₹/माह)</label><input id="ot" type="number" value="0"></div>
+<div><label>इनकम टैक्स % (अंतर पर)</label><input id="tx" type="number" value="0"></div><div class="f"><p class="n" id="fxn"></p></div>
 </div></div>
 
-<div class="c np"><b>कैसे भरें?</b>
-<p class="n">हर बदलाव की अवधि के लिए एक पंक्ति जोड़ें। DA दर जनवरी/जुलाई में बदलती है, इसलिए अवधि को उसी तारीख पर अलग-अलग पंक्तियों में बाँटें। &quot;देय बेसिक&quot; आदेश या पे मैट्रिक्स के अनुसार भरें। उदाहरण: 2 साल पूरे होने की तारीख से आदेश की तारीख तक की अवधि में आहरित = फिक्स पे, देय = पूर्ण बेसिक।</p></div>
+<div class="c np"><b>कैसे भरें?</b><p class="n">हर बदलाव की अवधि के लिए एक पंक्ति जोड़ें। DA दर जनवरी/जुलाई में बदलती है, इसलिए अवधि को उसी तारीख पर अलग-अलग पंक्तियों में बाँटें। फिक्स पे के समय आहरित DA और HRA शून्य रखें। गणना में बेसिक, DA और HRA हर माह अलग-अलग राउंड होते हैं।</p></div>
 
-<div id="rows"></div>
+<details class="c np"><summary><b>पे मैट्रिक्स देखें (राजस्थान, अनुसूची-I भाग B)</b></summary><p class="n">हर लेवल में अगला सेल = अगली वेतन वृद्धि (लगभग 3%, 100 के गुणक में)। पंक्ति में लेवल और सेल चुनने पर बेसिक अपने आप भर जाता है।</p><div class="sc" style="margin-top:8px;max-height:420px;overflow:auto"><table class="pmt" id="pmt"></table></div></details>
+<div id="rows" class="np"></div>
 <div class="row np"><button onclick="addRow()">+ अवधि जोड़ें</button><button class="o" onclick="calc()">गणना करें</button></div>
 
-<div class="c" id="res" style="display:none;margin-top:12px"><p class="n np">🖨️ प्रिंट / PDF: पेज के ऊपर Export → PDF चुनें।</p>
-<div class="rt"><b>कुल एरियर (कटौती से पहले)</b><span class="tot" id="gt">0</span></div>
-<div class="sum" id="sm"></div>
-<div class="sc" style="margin-top:10px"><table id="mt"></table></div>
-<div class="row np"><button onclick="cp()">सारांश कॉपी करें</button><button class="o" onclick="document.getElementById('mt').parentNode.style.display=document.getElementById('mt').parentNode.style.display=='none'?'block':'none'">मासिक विवरण दिखाएँ/छिपाएँ</button></div>
-<p class="n np">PDF के लिए: ऊपर Export → PDF का उपयोग करें। गणना सहायक है; भुगतान से पहले DDO/कोषालय से जाँच अवश्य करवाएँ।</p>
+<div class="c np" id="res" style="display:none;margin-top:12px">
+<div class="rt"><b>शुद्ध देय एरियर</b><span class="tot" id="gt">0</span></div>
+<div class="sum" id="sm"></div><div class="sum" id="ps"></div><div class="sc" id="qw" style="margin-top:10px"><table class="qt" id="qt"></table></div><div class="row"><button class="o" onclick="cpS()">सारांश कॉपी करें</button><button class="o" onclick="tq()">मासिक विवरण दिखाएँ/छिपाएँ</button></div>
+<div class="row"><button onclick="sheet()">🖨️ प्रिंट शीट (PDF प्रारूप)</button><button class="o" onclick="pdf()">⬇️ PDF डाउनलोड करें</button></div><p class="n" id="pdfm2"></p>
 <p class="n" id="msg"></p>
-</div></div>
-<div class="ft"><b>Designed &amp; Maintained by Vaibhav Vijay</b><br><span>राजस्थान कर्मचारी एरियर शीट कैलकुलेटर · गणना सहायक है, भुगतान से पहले DDO/कोषालय से जाँच करें</span></div></div>
+</div>
+
+<div class="sw" id="sw"><div class="row np"><button onclick="pdf()">⬇️ PDF डाउनलोड करें</button></div><p class="n np" id="pdfm"></p><p class="n np">🖨️ प्रिंट / PDF: पेज के ऊपर Export → PDF चुनें। प्रिंट में सिर्फ़ नीचे की शीट आएगी (A4 आड़ी)।</p>
+<div class="sh"><div class="sc" id="shc"></div></div></div>
+
+<div class="ft np"><b>Designed &amp; Maintained by Vaibhav Vijay</b><br><span>गणना सहायक है, भुगतान से पहले DDO/कोषालय से जाँच करें</span></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-var rows=[],KEY="raj_arrear_v1";
-function today(){return new Date().toISOString().slice(0,10)}
-function newRow(){return{f:"",t:"",bd:"",bu:"",dd:"",du:"",hd:"",hu:"",od:"",ou:""}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({rows:rows,h:["nm","dg","of","id","nps","typ"].map(function(i){return document.getElementById(i).value})}))}catch(e){}}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){rows=s.rows||[];["nm","dg","of","id","nps","typ"].forEach(function(i,k){if(s.h&&s.h[k]!=null)document.getElementById(i).value=s.h[k]})}}catch(e){}}
-function addRow(){rows.push(newRow());draw()}
-function delRow(i){rows.splice(i,1);draw()}
-function setv(i,k,v){rows[i][k]=v;save()}
-function inp(i,k,l,t,cls){return '<div'+(cls?' class="'+cls+'"':'')+'><label>'+l+'</label><input type="'+(t||'number')+'" step="any" value="'+rows[i][k]+'" oninput="setv('+i+',\''+k+'\',this.value)"></div>'}
-function draw(){
- var h="";
- rows.forEach(function(r,i){
-  h+='<div class="c"><div class="rt"><b>अवधि '+(i+1)+'</b><button class="d np" onclick="delRow('+i+')">हटाएँ</button></div><div class="g">'
-  +inp(i,"f","से (तारीख)","date")+inp(i,"t","तक (तारीख)","date")
-  +inp(i,"bd","आहरित बेसिक (₹)")+inp(i,"bu","देय बेसिक (₹)")
-  +inp(i,"dd","आहरित DA %")+inp(i,"du","देय DA %")
-  +inp(i,"hd","आहरित HRA %")+inp(i,"hu","देय HRA %")
-  +inp(i,"od","आहरित अन्य भत्ते (₹/माह)")+inp(i,"ou","देय अन्य भत्ते (₹/माह)")
-  +'</div></div>'});
- document.getElementById("rows").innerHTML=h;save()}
-function P(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+var rows=[],KEY="raj_arrear_v2",IDS=["typ","nm","dg","of","pl","dt","gd","gw","rd","rw","ot","tx"];
+var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function V(i){return document.getElementById(i).value}
 function N(v){return parseFloat(v)||0}
 function fm(n){return Math.round(n).toLocaleString("en-IN")}
-var MN=["जन","फर","मार्च","अप्रै","मई","जून","जुला","अग","सित","अक्टू","नव","दिस"];
-var out="";
-function calc(){
- var tb="",gt=0,ds=0,dt=0,ok=true,per=[];
- var head="<tr><th>माह</th><th>दिन</th><th>आहरित</th><th>देय</th><th>बेसिक अंतर</th><th>DA अंतर</th><th>HRA अंतर</th><th>अन्य अंतर</th><th>कुल अंतर</th></tr>",C=[0,0,0,0,0,0,0];
- rows.forEach(function(r,i){
+function P(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+function fd(s){var a=s.split("-");return a[2]+"-"+a[1]+"-"+a[0]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function tm(){var d=document.getElementById("dd"),o=d.classList.toggle("on");document.getElementById("mbtn").setAttribute("aria-expanded",o)}
+function newRow(){return{f:"",t:"",bd:"",bu:"",dd:"",du:"",hd:"",hu:""}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({rows:rows,h:IDS.map(V)}))}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s){rows=s.rows||[];IDS.forEach(function(i,k){if(s.h&&s.h[k]!=null)document.getElementById(i).value=s.h[k]})}}catch(e){}}
+function addRow(){rows.push(newRow());applyFixed()}
+function delRow(i){rows.splice(i,1);draw()}
+function setv(i,k,v){rows[i][k]=v;save()}
+function inp(i,k,l,t){return '<div><label>'+l+'</label><input type="'+(t||'number')+'" step="any" value="'+rows[i][k]+'" oninput="setv('+i+',\''+k+'\',this.value)"></div>'}
+function draw(){var h="";
+ rows.forEach(function(r,i){h+='<div class="c"><div class="rt"><b>अवधि '+(i+1)+'</b><button class="d" onclick="delRow('+i+')">हटाएँ</button></div><div class="g">'
+ +inp(i,"f","से (तारीख)","date")+inp(i,"t","तक (तारीख)","date")
+ +bBlk(i,"bd","bl","bc","आहरित बेसिक (₹)")+bBlk(i,"bu","ul","uc","देय बेसिक (₹)")
+ +inp(i,"dd","आहरित DA %")+inp(i,"du","देय DA %")
+ +inp(i,"hd","आहरित HRA %")+inp(i,"hu","देय HRA %")+'</div></div>'});
+ document.getElementById("rows").innerHTML=h;save()}
+var PMS=[17700,17900,18200,19200,20800,21500,22400,26300,28700,33800,37800,44300,53100,56100,60700,67300,71000,75300,79900,88900,123100,129700,145800,148800],PMC=[40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,37,36,34,32,29,18,17,14,14],PM=[];
+PMS.forEach(function(st,L){var a=[st];for(var i=1;i<PMC[L];i++)a.push(Math.round(a[i-1]*1.03/100)*100);PM.push(a)});
+function pmv(L,k){return PM[L-1]&&PM[L-1][k-1]||0}
+function bBlk(i,kV,kL,kC,l){if(kV=="bd"&&V("typ").indexOf("प्रोबेशन")==0)return fBlk(i,l);var L=rows[i][kL]||"",h='<div><label>'+l+'</label><input type="number" step="any" value="'+rows[i][kV]+'" oninput="setv('+i+',\''+kV+'\',this.value)"><div class="g pm"><select onchange="pmL('+i+',\''+kL+'\',\''+kC+'\',this.value)"><option value="">लेवल</option>';
+ for(var n=1;n<=24;n++)h+='<option value="'+n+'"'+(L==n?' selected':'')+'>L-'+n+'</option>';
+ h+='</select><select onchange="pmC('+i+',\''+kL+'\',\''+kC+'\',\''+kV+'\',this.value)"><option value="">सेल</option>';
+ if(L)for(var k=1;k<=PMC[L-1];k++)h+='<option value="'+k+'"'+(rows[i][kC]==k?' selected':'')+'>'+k+' – '+fm(pmv(L,k))+'</option>';
+ return h+'</select></div></div>'}
+function pmL(i,kL,kC,v){rows[i][kL]=v;rows[i][kC]="";draw()}
+function pmC(i,kL,kC,kV,v){rows[i][kC]=v;if(v)rows[i][kV]=String(pmv(+rows[i][kL],+v));draw()}
+function pmBuild(){var h="<tr><th>सेल</th>";for(var L=1;L<=24;L++)h+="<th>L-"+L+"</th>";h+="</tr>";
+ for(var k=1;k<=40;k++){h+="<tr><td>"+k+"</td>";for(var L=1;L<=24;L++)h+="<td>"+(k<=PMC[L-1]?fm(PM[L-1][k-1]):"")+"</td>";h+="</tr>"}
+ document.getElementById("pmt").innerHTML=h}
+var FIX={"L-1":12400,"L-2":12600,"L-3":12800,"L-4":13500,"L-5":14600,"L-6":15100,"L-7":15700,"L-8":18500,"L-9":20100,"L-10":23700,"L-11":26500,"L-12":31100,"L-14":39300,"L-15":42500,"L-16":47200,"L-17":49700,"L-18":52800,"L-19":56000,"L-20":62300,"L-21":86200,"L-22":90800,"L-23":102100,"L-24":104200};
+function applyFixed(){var L=V("pl"),f=FIX[L],pr=V("typ").indexOf("प्रोबेशन")==0,n=document.getElementById("fxn");
+ if(pr&&f){rows.forEach(function(r){r.bd=String(f);r.bl="";r.bc="";if(r.dd==="")r.dd="0";if(r.hd==="")r.hd="0"});n.textContent="प्रोबेशन फिक्स पे ("+L+"): ₹ "+fm(f)+" आहरित बेसिक में भर दिया गया। आहरित DA और HRA खाली थे तो 0 रखे गए (फिक्स पे पर ये अनुमन्य नहीं)।"}
+ else if(pr)n.textContent=L?L+" के लिए फिक्स पे तालिका में नहीं है; आहरित बेसिक खुद भरें।":"प्रोबेशन के लिए पे लेवल चुनें, आहरित बेसिक फिक्स पे से अपने आप भर जाएगा।";
+ else n.textContent="";
+ draw()}
+function fillEmpty(){var f=FIX[V("pl")];if(V("typ").indexOf("प्रोबेशन")==0&&f){rows.forEach(function(r){if(!r.bd)r.bd=String(f);if(r.dd===""||r.dd==null)r.dd="0";if(r.hd===""||r.hd==null)r.hd="0"})}draw()}
+var GPY={"L-1":1700,"L-2":1750,"L-3":1900,"L-4":2000,"L-5":2400,"L-6":2400,"L-7":2400,"L-8":2800,"L-9":2800,"L-10":3600,"L-11":4200,"L-12":4800,"L-14":5400,"L-15":6000,"L-16":6600,"L-17":6800,"L-18":7200,"L-19":7600,"L-20":8200,"L-21":8700,"L-22":8900,"L-23":9500,"L-24":10000};
+function fBlk(i,l){var h='<div><label>'+l+'</label><input type="number" step="any" value="'+rows[i].bd+'" oninput="setv('+i+',\'bd\',this.value)"><div class="pm"><select onchange="fxS('+i+',this.value)"><option value="">फिक्स पे चुनें (Schedule IV)</option>';
+ Object.keys(FIX).forEach(function(k){h+='<option value="'+k+'"'+(String(FIX[k])==String(rows[i].bd)?' selected':'')+'>'+k+' · GP '+GPY[k]+' · ₹ '+fm(FIX[k])+'</option>'});
+ return h+'</select></div></div>'}
+function fxS(i,k){if(k){rows[i].bd=String(FIX[k]);rows[i].bl="";rows[i].bc=""}draw()}
+var SUM=null;
+function calc(){fillEmpty();
+ var seen={},D=[],T=[],Q=[],PS=[],ok=true,mn=null,mx=null,n=0;
+ for(var c=0;c<22;c++)T.push(0);
+ rows.forEach(function(r){
   if(!r.f||!r.t||P(r.f)>P(r.t)){ok=false;return}
-  var s=P(r.f),e=P(r.t),cur=new Date(s.getFullYear(),s.getMonth(),1),sub=0;
+  var s=P(r.f),e=P(r.t);if(!mn||s<mn){mn=s;mnS=r.f}if(!mx||e>mx){mx=e;mxS=r.t}
+  var cur=new Date(s.getFullYear(),s.getMonth(),1),ps=0;
   while(cur<=e){
-   var me=new Date(cur.getFullYear(),cur.getMonth()+1,0),dim=me.getDate();
+   var y=cur.getFullYear(),m=cur.getMonth(),me=new Date(y,m+1,0),dim=me.getDate();
    var a=s>cur?s:cur,b=e<me?e:me,days=Math.round((b-a)/864e5)+1,fr=days/dim;
-   var wB=Math.round(N(r.bd)*fr),wD=Math.round(wB*N(r.dd)/100),wH=Math.round(wB*N(r.hd)/100),wO=Math.round(N(r.od)*fr);
-   var uB=Math.round(N(r.bu)*fr),uD=Math.round(uB*N(r.du)/100),uH=Math.round(uB*N(r.hu)/100),uO=Math.round(N(r.ou)*fr);
-   var dr=wB+wD+wH+wO,du=uB+uD+uH+uO,d=du-dr;sub+=d;
-   C[0]+=dr;C[1]+=du;C[2]+=uB-wB;C[3]+=uD-wD;C[4]+=uH-wH;C[5]+=uO-wO;C[6]+=d;
-   tb+="<tr><td>"+MN[cur.getMonth()]+" "+cur.getFullYear()+"</td><td>"+days+"/"+dim+"</td><td>"+fm(dr)+"</td><td>"+fm(du)+"</td><td>"+fm(uB-wB)+"</td><td>"+fm(uD-wD)+"</td><td>"+fm(uH-wH)+"</td><td>"+fm(uO-wO)+"</td><td>"+fm(d)+"</td></tr>";
-   cur=new Date(cur.getFullYear(),cur.getMonth()+1,1)}
-  per.push([i+1,r.f,r.t,sub]);gt+=sub});
- var np=N(document.getElementById("nps").value),ded=0;
+   var wB=Math.round(N(r.bd)*fr),wD=Math.round(wB*N(r.dd)/100),wH=Math.round(wB*N(r.hd)/100);
+   var uB=Math.round(N(r.bu)*fr),uD=Math.round(uB*N(r.du)/100),uH=Math.round(uB*N(r.hu)/100);
+   var wT=wB+wD+wH,uT=uB+uD+uH,dB=uB-wB,dD=uD-wD,dH=uH-wH,dT=dB+dD+dH;
+   var k=y+"-"+m,f1=!seen[k];seen[k]=1;
+   var gd=f1?N(V("gd")):0,gw=f1?N(V("gw")):0,rd=f1?N(V("rd")):0,rw=f1?N(V("rw")):0,ot=f1?N(V("ot")):0;
+   var it=Math.round(dT*N(V("tx"))/100),td=(gd-gw)+(rd-rw)+ot+it,net=dT-td;
+   n++;
+   var row=[n,MN[m]+"-"+y,uB,uD,uH,uT,wB,wD,wH,wT,dB,dD,dH,dT,gd,gw,gd-gw,rd,rw,rd-rw,ot,it,td,net];
+   D.push(row);for(var q=2;q<24;q++)T[q-2]+=row[q];Q.push([MN[m]+" "+y,days+"/"+dim,wT,uT,dB,dD,dH,dT]);ps+=dT;
+   cur=new Date(y,m+1,1)}PS.push([r.f,r.t,ps])});
+ var td=T[20],net=T[21],dT=T[11];
+ SUM={D:D,T:T};
  document.getElementById("res").style.display="block";
- document.getElementById("mt").innerHTML=head+tb+"<tr><th colspan=2>कुल</th>"+C.map(function(v){return"<th>"+fm(v)+"</th>"}).join("")+"</tr>";
- document.getElementById("gt").textContent="₹ "+fm(gt);
- var sm="",txt=(document.getElementById("typ").value+" एरियर\n"+document.getElementById("nm").value+" "+document.getElementById("dg").value+" "+document.getElementById("of").value+"\n");
- per.forEach(function(p){sm+="<div><span>अवधि "+p[0]+" ("+p[1]+" से "+p[2]+")</span><b>₹ "+fm(p[3])+"</b></div>";txt+="अवधि "+p[0]+" ("+p[1]+" से "+p[2]+"): "+fm(p[3])+"\n"});
- if(np>0){ded=Math.round(gt*np/100/(1));sm+="<div><span>कटौती "+np+"% (अनुमानित, बेसिक+DA पर लागू करें)</span><b>₹ "+fm(ded)+"</b></div><div><span>शुद्ध देय (अनुमानित)</span><b>₹ "+fm(gt-ded)+"</b></div>";txt+="कटौती: "+fm(ded)+"\nशुद्ध: "+fm(gt-ded)+"\n"}
- txt+="कुल एरियर: "+fm(gt);out=txt;
- document.getElementById("sm").innerHTML=sm;
- document.getElementById("msg").textContent=ok?"":"कुछ पंक्तियों में तारीख अधूरी/गलत है, उन्हें छोड़ा गया।";
- save()}
-function cp(){var m=document.getElementById("msg");try{navigator.clipboard.writeText(out).then(function(){m.textContent="कॉपी हो गया।"},function(){m.textContent="कॉपी नहीं हो सका; टेक्स्ट चुनकर कॉपी करें।"})}catch(e){m.textContent="कॉपी नहीं हो सका।"}}
-
-var DAT=[["2017-01",4],["2017-07",5],["2018-01",7],["2018-07",9],["2019-01",12],["2019-07",17],["2021-07",31],["2022-01",34],["2022-07",38],["2023-01",42],["2023-07",46],["2024-01",50],["2024-07",53]];
-function tab(n){document.getElementById("auto").style.display=n==1?"block":"none";document.getElementById("man").style.display=n==2?"block":"none";document.getElementById("tb1").className=n==1?"":"o";document.getElementById("tb2").className=n==2?"":"o"}
-function V(i){return document.getElementById(i).value}
-function mr(x){return Math.round(x/100)*100}
-function daR(k,t){var r=0;t.forEach(function(a){if(a[0]<=k)r=a[1]});return r}
-function hrR(k,o){if(!o||k<"2017-10")return 0;if(k<"2021-07")return o;if(k<"2024-11")return o==8?9:18;return o==8?10:20}
-function slab(b,k){if(k<"2022-03")return 0;if(k=="2022-03")return b<18001?135:b<33501?220:b<54001?330:440;return b<18001?265:b<33501?440:b<54001?658:875}
-function aCalc(){
- var t=DAT.slice();V("a_da").split(/[,;\s]+/).forEach(function(x){var q=x.split(":");if(q.length==2&&/^\d{4}-\d{2}$/.test(q[0])&&!isNaN(parseFloat(q[1])))t.push([q[0],parseFloat(q[1])])});
- t.sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0});
- var sd=P(V("a_st")),en=V("a_en").split("-"),ey=+en[0],em=+en[1];
- if(!V("a_st")||!V("a_en")||sd.getFullYear()<2017){alert2("शुरू की तारीख 2017 या उसके बाद की भरें और अंतिम माह चुनें।");return}
- var fix=V("a_dr")=="fix",fx=N(V("a_fx")),rg=N(V("a_rg")),nw=N(V("a_nw")),ho=N(V("a_hr")),gpf=V("a_gp")=="G",si=V("a_si")=="Y",cg=V("a_cg")=="Y",cm=V("a_cm"),cp=N(V("a_cp")),rh=V("a_rh")=="Y",tx=N(V("a_tx"));
- var y=sd.getFullYear(),m=sd.getMonth()+1,first=true,dueB=nw,drB=fix?fx:rg,T={o:0,n:0,s:0,r:0,x:0,net:0},tb="<tr><th>माह</th><th>देय बेसिक</th><th>देय DA</th><th>देय HRA</th><th>आहरित बेसिक</th><th>आहरित DA</th><th>आहरित HRA</th><th>अंतर</th><th>कटौती</th><th>शुद्ध</th></tr>",A=[0,0,0,0,0,0],cnt=0;
- while(y<ey||(y==ey&&m<=em)){
-  var k=y+"-"+(m<10?"0":"")+m,dim=new Date(y,m,0).getDate(),days=first?dim-sd.getDate()+1:dim;
-  if(!first&&m==7){dueB=mr(dueB*1.03);if(!fix)drB=mr(drB*1.03)}
-  if(cg&&cm==k&&cp>0)dueB=cp;
-  var da=daR(k,t),hr=hrR(k,ho);
-  var dB=Math.round(dueB/dim*days),dD=Math.round(dB*da/100),dH=Math.round(dB*hr/100);
-  var wB=Math.round(drB/dim*days),wD=fix?0:Math.round(wB*da/100),wH=fix?0:Math.round(wB*hr/100);
-  var due=dB+dD+dH,drw=wB+wD+wH,df=due-drw;
-  var nps=gpf?N(V("a_gd"))-N(V("a_gw")):Math.round((dB+dD)*.1)-Math.round((wB+wD)*.1);
-  var sI=(si&&!fix)?N(V("a_sd"))-N(V("a_sw")):0;
-  var rS=(rh&&!fix)?slab(nw,k)-slab(rg,k):0;
-  var xx=Math.round(df*tx/100),ded=nps+sI+rS+xx,net=df-ded;
-  T.o+=due;T.n+=drw;T.s+=df;T.r+=ded;T.net+=net;T.x+=xx;cnt++;
-  [dB,dD,dH,wB,wD,wH].forEach(function(v,i){A[i]+=v});tb+="<tr><td>"+MN[m-1]+" "+y+"</td><td>"+fm(dB)+"</td><td>"+fm(dD)+"</td><td>"+fm(dH)+"</td><td>"+fm(wB)+"</td><td>"+fm(wD)+"</td><td>"+fm(wH)+"</td><td>"+fm(df)+"</td><td>"+fm(ded)+"</td><td>"+fm(net)+"</td></tr>";
-  first=false;m++;if(m>12){m=1;y++}}
- tb+="<tr><th>कुल</th>"+A.concat([T.s,T.r,T.net]).map(function(v){return"<th>"+fm(v)+"</th>"}).join("")+"</tr>";
- document.getElementById("ares").style.display="block";
- document.getElementById("amt").innerHTML=tb;
- document.getElementById("phd").textContent=V("a_nm")+" | "+V("a_st")+" से "+V("a_en");document.getElementById("agt").textContent="₹ "+fm(T.net);
- document.getElementById("asm").innerHTML="<div><span>कुल अंतर (वेतन+DA+HRA)</span><b>₹ "+fm(T.s)+"</b></div><div><span>कुल कटौती (NPS/GPF, SI, RGHS, टैक्स)</span><b>₹ "+fm(T.r)+"</b></div><div><span>शुद्ध देय राशि ("+cnt+" माह)</span><b>₹ "+fm(T.net)+"</b></div>"}
-function alert2(s){var e=document.getElementById("agt");document.getElementById("ares").style.display="block";e.textContent="";document.getElementById("asm").innerHTML="<div>"+s+"</div>";document.getElementById("amt").innerHTML=""}
-tab(1);
-load();if(!rows.length)rows.push(newRow());draw();
+ document.getElementById("gt").textContent="₹ "+fm(net);
+ document.getElementById("sm").innerHTML="<div><span>कुल अंतर (बेसिक+DA+HRA)</span><b>₹ "+fm(dT)+"</b></div><div><span>कुल कटौती</span><b>₹ "+fm(td)+"</b></div><div><span>शुद्ध देय ("+D.length+" माह)</span><b>₹ "+fm(net)+"</b></div>";
+ document.getElementById("msg").textContent=ok?"":"कुछ पंक्तियों में तारीख अधूरी या गलत है, उन्हें छोड़ा गया।";
+ var QT="<tr><th>माह</th><th>दिन</th><th>आहरित</th><th>देय</th><th>बेसिक अंतर</th><th>DA अंतर</th><th>HRA अंतर</th><th>कुल अंतर</th></tr>",QC=[0,0,0,0,0,0];
+ Q.forEach(function(q){QT+="<tr><td>"+q[0]+"</td><td>"+q[1]+"</td>"+q.slice(2).map(function(v){return"<td>"+fm(v)+"</td>"}).join("")+"</tr>";for(var z=0;z<6;z++)QC[z]+=q[z+2]});
+ QT+="<tr><th colspan=2>कुल</th>"+QC.map(function(v){return"<th>"+fm(v)+"</th>"}).join("")+"</tr>";
+ document.getElementById("qt").innerHTML=QT;
+ var pt="",ct=V("typ")+" एरियर\n"+V("nm")+" "+V("dg")+" "+V("of")+"\n";
+ PS.forEach(function(p,i){pt+="<div><span>अवधि "+(i+1)+" ("+p[0]+" से "+p[1]+")</span><b>₹ "+fm(p[2])+"</b></div>";ct+="अवधि "+(i+1)+" ("+p[0]+" से "+p[1]+"): "+fm(p[2])+"\n"});
+ ct+="कुल अंतर (कटौती से पहले): "+fm(dT)+"\nकुल कटौती: "+fm(td)+"\nशुद्ध देय: "+fm(net);CPT=ct;
+ document.getElementById("ps").innerHTML=pt;
+ build(mn?mnS:"",mx?mxS:"");save()}
+var CPT="";
+function tq(){var e=document.getElementById("qw");e.style.display=e.style.display=="none"?"block":"none"}
+function cpS(){var m=document.getElementById("msg");try{navigator.clipboard.writeText(CPT).then(function(){m.textContent="कॉपी हो गया।"},function(){m.textContent="कॉपी नहीं हो सका; टेक्स्ट चुनकर कॉपी करें।"})}catch(e){m.textContent="कॉपी नहीं हो सका।"}}
+var mnS="",mxS="";
+function build(a,b){
+ var h='<div class="t">Office of the '+esc(V("of")||"..........")+'</div><div class="t2">SALARY ARREAR'+(a?' FROM '+fd(a)+' to '+fd(b):'')+'</div>'
+ +'<div class="m"><span>Name : '+esc(V("nm"))+'</span><span>Post : '+esc(V("dg"))+'</span><span>Pay Level :- '+esc(V("pl"))+'</span><span>दिनांक : '+(V("dt")?fd(V("dt")):"")+'</span></div><table>'
+ +'<tr><th rowspan=3>S.No.</th><th rowspan=3>MONTH</th><th colspan=4>PAY DUE</th><th colspan=4>PAY DRAWN</th><th colspan=4>DIFFERENCE</th><th colspan=9>DEDUCTIONS</th><th rowspan=3>NET PAYABLE</th></tr>'
+ +'<tr>'+["BASIC","DA","HRA","TOTAL"].map(function(x){return"<th rowspan=2>"+x+"</th>"}).join("").repeat(3)+'<th colspan=3>GPF 2004</th><th colspan=3>RGHS</th><th rowspan=2>OTHER</th><th rowspan=2>ITAX</th><th rowspan=2>TOTAL DEDUCTION</th></tr>'
+ +'<tr><th>DUE</th><th>DRAWN</th><th>DIFF.</th><th>DUE</th><th>DRAWN</th><th>DIFF.</th></tr>';
+ SUM.D.forEach(function(r){h+="<tr><td>"+r[0]+"</td><td>"+r[1]+"</td>"+r.slice(2).map(function(v){return"<td>"+fm(v)+"</td>"}).join("")+"</tr>"});
+ h+="<tr><th colspan=2>TOTAL</th>"+SUM.T.map(function(v){return"<th>"+fm(v)+"</th>"}).join("")+"</tr></table><div class=\"sg\"><div>प्रधानाचार्य / DDO<br>(हस्ताक्षर एवं मुहर)</div></div>";
+ document.getElementById("shc").innerHTML=h}
+function sheet(){if(!SUM)return;build(mnS,mxS);var s=document.getElementById("sw");s.classList.add("on");s.scrollIntoView({behavior:"smooth"})}
+async function pdf(){
+ var m=function(t){["pdfm","pdfm2"].forEach(function(i){var e=document.getElementById(i);if(e)e.textContent=t})};
+ if(!SUM){m("पहले गणना करें।");return}
+ if(!window.html2canvas||!(window.jspdf&&window.jspdf.jsPDF)){m("PDF बनाने की लाइब्रेरी लोड नहीं हुई। पेज ताज़ा करें या ऊपर Export → PDF का उपयोग करें।");return}
+ var dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null}catch(e){}
+ if(!dl){m("इस दृश्य में डाउनलोड उपलब्ध नहीं है। प्रिंट शीट खोलकर ऊपर Export → PDF चुनें।");return}
+ m("PDF बन रहा है...");build(mnS,mxS);
+ var box=document.createElement("div");box.className="sh pdfx";box.innerHTML=document.getElementById("shc").innerHTML;document.body.appendChild(box);
+ try{
+  var cv=await html2canvas(box,{scale:2,backgroundColor:"#ffffff"});
+  var J=window.jspdf.jsPDF,doc=new J({orientation:"landscape",unit:"mm",format:"a4"}),pw=297,ph=210,mg=8,iw=pw-2*mg,ch=Math.floor((ph-2*mg)*cv.width/iw),y=0,first=true;
+  while(y<cv.height){var h=Math.min(ch,cv.height-y),sl=document.createElement("canvas");sl.width=cv.width;sl.height=h;var g=sl.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,sl.width,h);g.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);if(!first)doc.addPage();doc.addImage(sl.toDataURL("image/jpeg",0.95),"JPEG",mg,mg,iw,h*iw/cv.width);first=false;y+=h}
+  await dl.save({filename:"arrear-sheet.pdf",data:doc.output("blob")});
+  m("PDF सेव हो गया।");
+ }catch(e){m(e&&e.code=="declined"?"डाउनलोड रद्द किया गया।":e&&e.code=="host_unavailable"?"इस ऐप में फ़ाइल सेव नहीं हो सकती; ब्राउज़र में खोलें।":"PDF नहीं बन सका। प्रिंट शीट खोलकर ऊपर Export → PDF का उपयोग करें।")}
+ finally{box.remove()}}
+pmBuild();load();if(!rows.length)rows.push(newRow());fillEmpty();
 </script></body></html>
