@@ -56,6 +56,8 @@ button.o{background:transparent;color:var(--pr);border:1px solid var(--pr)}butto
 <div><label>GPF 2004 आहरित (₹/माह)</label><input id="gw" type="number" value="0"></div>
 <div><label>RGHS देय (₹/माह)</label><input id="rd" type="number" value="0"></div>
 <div><label>RGHS आहरित (₹/माह)</label><input id="rw" type="number" value="0"></div>
+<div><label>SI देय (₹/माह)</label><input id="sid" type="number" value="0"></div>
+<div><label>SI आहरित (₹/माह)</label><input id="siw" type="number" value="0"></div>
 <div><label>अन्य कटौती (₹/माह)</label><input id="ot" type="number" value="0"></div>
 <div><label>इनकम टैक्स % (अंतर पर)</label><input id="tx" type="number" value="0"></div><div class="f"><p class="n" id="fxn"></p></div>
 </div></div>
@@ -81,7 +83,7 @@ button.o{background:transparent;color:var(--pr);border:1px solid var(--pr)}butto
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-var rows=[],KEY="raj_arrear_v2",IDS=["typ","nm","dg","of","pl","dt","gd","gw","rd","rw","ot","tx"];
+var rows=[],KEY="raj_arrear_v2",IDS=["typ","nm","dg","of","pl","dt","gd","gw","rd","rw","ot","tx","sid","siw"];
 var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function V(i){return document.getElementById(i).value}
 function N(v){return parseFloat(v)||0}
@@ -132,7 +134,7 @@ function fxS(i,k){if(k){rows[i].bd=String(FIX[k]);rows[i].bl="";rows[i].bc=""}dr
 var SUM=null;
 function calc(){fillEmpty();
  var seen={},D=[],T=[],Q=[],PS=[],ok=true,mn=null,mx=null,n=0;
- for(var c=0;c<22;c++)T.push(0);
+ for(var c=0;c<25;c++)T.push(0);
  rows.forEach(function(r){
   if(!r.f||!r.t||P(r.f)>P(r.t)){ok=false;return}
   var s=P(r.f),e=P(r.t);if(!mn||s<mn){mn=s;mnS=r.f}if(!mx||e>mx){mx=e;mxS=r.t}
@@ -144,13 +146,13 @@ function calc(){fillEmpty();
    var uB=Math.round(N(r.bu)*fr),uD=Math.round(uB*N(r.du)/100),uH=Math.round(uB*N(r.hu)/100);
    var wT=wB+wD+wH,uT=uB+uD+uH,dB=uB-wB,dD=uD-wD,dH=uH-wH,dT=dB+dD+dH;
    var k=y+"-"+m,f1=!seen[k];seen[k]=1;
-   var gd=f1?N(V("gd")):0,gw=f1?N(V("gw")):0,rd=f1?N(V("rd")):0,rw=f1?N(V("rw")):0,ot=f1?N(V("ot")):0;
-   var it=Math.round(dT*N(V("tx"))/100),td=(gd-gw)+(rd-rw)+ot+it,net=dT-td;
+   var gd=f1?N(V("gd")):0,gw=f1?N(V("gw")):0,rd=f1?N(V("rd")):0,rw=f1?N(V("rw")):0,ot=f1?N(V("ot")):0,s1=f1?N(V("sid")):0,s2=f1?N(V("siw")):0;
+   var it=Math.round(dT*N(V("tx"))/100),td=(gd-gw)+(rd-rw)+(s1-s2)+ot+it,net=dT-td;
    n++;
-   var row=[n,MN[m]+"-"+y,uB,uD,uH,uT,wB,wD,wH,wT,dB,dD,dH,dT,gd,gw,gd-gw,rd,rw,rd-rw,ot,it,td,net];
-   D.push(row);for(var q=2;q<24;q++)T[q-2]+=row[q];Q.push([MN[m]+" "+y,days+"/"+dim,wT,uT,dB,dD,dH,dT]);ps+=dT;
+   var row=[n,MN[m]+"-"+y,uB,uD,uH,uT,wB,wD,wH,wT,dB,dD,dH,dT,gd,gw,gd-gw,rd,rw,rd-rw,s1,s2,s1-s2,ot,it,td,net];
+   D.push(row);for(var q=2;q<27;q++)T[q-2]+=row[q];Q.push([MN[m]+" "+y,days+"/"+dim,wT,uT,dB,dD,dH,dT]);ps+=dT;
    cur=new Date(y,m+1,1)}PS.push([r.f,r.t,ps])});
- var td=T[20],net=T[21],dT=T[11];
+ var td=T[23],net=T[24],dT=T[11];
  SUM={D:D,T:T};
  document.getElementById("res").style.display="block";
  document.getElementById("gt").textContent="₹ "+fm(net);
@@ -172,9 +174,9 @@ var mnS="",mxS="";
 function build(a,b){
  var h='<div class="t">Office of the '+esc(V("of")||"..........")+'</div><div class="t2">SALARY ARREAR'+(a?' FROM '+fd(a)+' to '+fd(b):'')+'</div>'
  +'<div class="m"><span>Name : '+esc(V("nm"))+'</span><span>Post : '+esc(V("dg"))+'</span><span>Pay Level :- '+esc(V("pl"))+'</span><span>दिनांक : '+(V("dt")?fd(V("dt")):"")+'</span></div><table>'
- +'<tr><th rowspan=3>S.No.</th><th rowspan=3>MONTH</th><th colspan=4>PAY DUE</th><th colspan=4>PAY DRAWN</th><th colspan=4>DIFFERENCE</th><th colspan=9>DEDUCTIONS</th><th rowspan=3>NET PAYABLE</th></tr>'
- +'<tr>'+["BASIC","DA","HRA","TOTAL"].map(function(x){return"<th rowspan=2>"+x+"</th>"}).join("").repeat(3)+'<th colspan=3>GPF 2004</th><th colspan=3>RGHS</th><th rowspan=2>OTHER</th><th rowspan=2>ITAX</th><th rowspan=2>TOTAL DEDUCTION</th></tr>'
- +'<tr><th>DUE</th><th>DRAWN</th><th>DIFF.</th><th>DUE</th><th>DRAWN</th><th>DIFF.</th></tr>';
+ +'<tr><th rowspan=3>S.No.</th><th rowspan=3>MONTH</th><th colspan=4>PAY DUE</th><th colspan=4>PAY DRAWN</th><th colspan=4>DIFFERENCE</th><th colspan=12>DEDUCTIONS</th><th rowspan=3>NET PAYABLE</th></tr>'
+ +'<tr>'+["BASIC","DA","HRA","TOTAL"].map(function(x){return"<th rowspan=2>"+x+"</th>"}).join("").repeat(3)+'<th colspan=3>GPF 2004</th><th colspan=3>RGHS</th><th colspan=3>SI</th><th rowspan=2>OTHER</th><th rowspan=2>ITAX</th><th rowspan=2>TOTAL DEDUCTION</th></tr>'
+ +'<tr><th>DUE</th><th>DRAWN</th><th>DIFF.</th><th>DUE</th><th>DRAWN</th><th>DIFF.</th><th>DUE</th><th>DRAWN</th><th>DIFF.</th></tr>';
  SUM.D.forEach(function(r){h+="<tr><td>"+r[0]+"</td><td>"+r[1]+"</td>"+r.slice(2).map(function(v){return"<td>"+fm(v)+"</td>"}).join("")+"</tr>"});
  h+="<tr><th colspan=2>TOTAL</th>"+SUM.T.map(function(v){return"<th>"+fm(v)+"</th>"}).join("")+"</tr></table><div class=\"sg\"><div>प्रधानाचार्य / DDO<br>(हस्ताक्षर एवं मुहर)</div></div>";
  document.getElementById("shc").innerHTML=h}
