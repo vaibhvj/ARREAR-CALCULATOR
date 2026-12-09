@@ -71,17 +71,17 @@ button.o{background:transparent;color:var(--pr);border:1px solid var(--pr)}butto
 <div class="c np" id="res" style="display:none;margin-top:12px">
 <div class="rt"><b>शुद्ध देय एरियर</b><span class="tot" id="gt">0</span></div>
 <div class="sum" id="sm"></div><div class="sum" id="ps"></div><div class="sc" id="qw" style="margin-top:10px"><table class="qt" id="qt"></table></div><div class="row"><button class="o" onclick="cpS()">सारांश कॉपी करें</button><button class="o" onclick="tq()">मासिक विवरण दिखाएँ/छिपाएँ</button></div>
-<div class="row"><button onclick="sheet()">🖨️ प्रिंट शीट (PDF प्रारूप)</button><button class="o" onclick="pdf()">⬇️ PDF डाउनलोड करें</button></div><p class="n" id="pdfm2"></p>
+<div class="row"><button onclick="sheet()">🖨️ प्रिंट शीट (PDF प्रारूप)</button><button class="o" onclick="pdf()">⬇️ PDF डाउनलोड करें</button><button class="o" onclick="htmlDl()">⬇️ प्रिंट योग्य फ़ाइल (HTML)</button><button class="o prb" style="display:none" onclick="pr()">🖨️ प्रिंट</button></div><p class="n" id="pdfm2"></p>
 <p class="n" id="msg"></p>
 </div>
 
-<div class="sw" id="sw"><div class="row np"><button onclick="pdf()">⬇️ PDF डाउनलोड करें</button></div><p class="n np" id="pdfm"></p><p class="n np">🖨️ प्रिंट / PDF: पेज के ऊपर Export → PDF चुनें। प्रिंट में सिर्फ़ नीचे की शीट आएगी (A4 आड़ी)।</p>
+<div class="sw" id="sw"><div class="row np"><button onclick="pdf()">⬇️ PDF डाउनलोड करें</button><button class="o" onclick="htmlDl()">⬇️ प्रिंट योग्य फ़ाइल (HTML)</button><button class="o prb" style="display:none" onclick="window.print()">🖨️ प्रिंट</button></div><p class="n np" id="pdfm"></p><p class="n np">🖨️ प्रिंट / PDF: पेज के ऊपर Export → PDF चुनें। प्रिंट में सिर्फ़ नीचे की शीट आएगी (A4 आड़ी)।</p>
 <div class="sh"><div class="sc" id="shc"></div></div></div>
 
 <div class="ft np"><b>Designed &amp; Maintained by Vaibhav Vijay</b><br><span>गणना सहायक है, भुगतान से पहले DDO/कोषालय से जाँच करें</span></div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" onerror="window.LE=(window.LE||'')+' html2canvas'"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" onerror="window.LE=(window.LE||'')+' jspdf'"></script>
 <script>
 var rows=[],KEY="raj_arrear_v2",IDS=["typ","nm","dg","of","pl","dt","gd","gw","rd","rw","ot","tx","sid","siw"];
 var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -181,21 +181,33 @@ function build(a,b){
  h+="<tr><th colspan=2>TOTAL</th>"+SUM.T.map(function(v){return"<th>"+fm(v)+"</th>"}).join("")+"</tr></table><div class=\"sg\"><div>प्रधानाचार्य / DDO<br>(हस्ताक्षर एवं मुहर)</div></div>";
  document.getElementById("shc").innerHTML=h}
 function sheet(){if(!SUM)return;build(mnS,mxS);var s=document.getElementById("sw");s.classList.add("on");s.scrollIntoView({behavior:"smooth"})}
+async function getDl(){if(!window.claude)return null;try{var d=window.claude.use?await window.claude.use("downloads"):null;return d||false}catch(e){return false}}
+async function sv(dl,n,d,mt){if(dl)return dl.save({filename:n,data:d});var b=d instanceof Blob?d:new Blob([d],{type:mt}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}
+function pr(){sheet();setTimeout(function(){window.print()},400)}
 async function pdf(){
  var m=function(t){["pdfm","pdfm2"].forEach(function(i){var e=document.getElementById(i);if(e)e.textContent=t})};
  if(!SUM){m("पहले गणना करें।");return}
- if(!window.html2canvas||!(window.jspdf&&window.jspdf.jsPDF)){m("PDF बनाने की लाइब्रेरी लोड नहीं हुई। पेज ताज़ा करें या ऊपर Export → PDF का उपयोग करें।");return}
- var dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null}catch(e){}
- if(!dl){m("इस दृश्य में डाउनलोड उपलब्ध नहीं है। प्रिंट शीट खोलकर ऊपर Export → PDF चुनें।");return}
+ if(!window.html2canvas||!(window.jspdf&&window.jspdf.jsPDF)){m("PDF लाइब्रेरी लोड नहीं हुई"+(window.LE?" ("+window.LE.trim()+")":"")+"। पेज ताज़ा करें, या नीचे का \"प्रिंट योग्य फ़ाइल\" बटन / ऊपर Export → PDF उपयोग करें।");return}
+ var dl=await getDl();if(dl===false){m("इस दृश्य में फ़ाइल डाउनलोड उपलब्ध नहीं है। प्रिंट शीट खोलकर ऊपर Export → PDF चुनें, या पेज को ब्राउज़र के नए टैब में खोलें।");return}
  m("PDF बन रहा है...");build(mnS,mxS);
  var box=document.createElement("div");box.className="sh pdfx";box.innerHTML=document.getElementById("shc").innerHTML;document.body.appendChild(box);
  try{
   var cv=await html2canvas(box,{scale:2,backgroundColor:"#ffffff"});
   var J=window.jspdf.jsPDF,doc=new J({orientation:"landscape",unit:"mm",format:"a4"}),pw=297,ph=210,mg=8,iw=pw-2*mg,ch=Math.floor((ph-2*mg)*cv.width/iw),y=0,first=true;
   while(y<cv.height){var h=Math.min(ch,cv.height-y),sl=document.createElement("canvas");sl.width=cv.width;sl.height=h;var g=sl.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,sl.width,h);g.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);if(!first)doc.addPage();doc.addImage(sl.toDataURL("image/jpeg",0.95),"JPEG",mg,mg,iw,h*iw/cv.width);first=false;y+=h}
-  await dl.save({filename:"arrear-sheet.pdf",data:doc.output("blob")});
+  await sv(dl,"arrear-sheet.pdf",doc.output("blob"),"application/pdf");
   m("PDF सेव हो गया।");
- }catch(e){m(e&&e.code=="declined"?"डाउनलोड रद्द किया गया।":e&&e.code=="host_unavailable"?"इस ऐप में फ़ाइल सेव नहीं हो सकती; ब्राउज़र में खोलें।":"PDF नहीं बन सका। प्रिंट शीट खोलकर ऊपर Export → PDF का उपयोग करें।")}
+ }catch(e){m(e&&e.code=="declined"?"डाउनलोड रद्द किया गया।":e&&e.code=="host_unavailable"?"इस ऐप में फ़ाइल सेव नहीं हो सकती; ब्राउज़र में खोलें।":"PDF नहीं बन सका ("+(e&&(e.code||e.message)||e)+")। प्रिंट योग्य फ़ाइल बटन या ऊपर Export → PDF का उपयोग करें।")}
  finally{box.remove()}}
+async function htmlDl(){
+ var m=function(t){["pdfm","pdfm2"].forEach(function(i){var e=document.getElementById(i);if(e)e.textContent=t})};
+ if(!SUM){m("पहले गणना करें।");return}
+ var dl=await getDl();if(dl===false){m("इस दृश्य में फ़ाइल डाउनलोड उपलब्ध नहीं है। प्रिंट शीट खोलकर ऊपर Export → PDF चुनें, या पेज को ब्राउज़र के नए टैब में खोलें।");return}
+ build(mnS,mxS);
+ var css="@page{size:A4 landscape;margin:8mm}body{font-family:system-ui,'Noto Sans Devanagari',Mangal,sans-serif;margin:8px;color:#000}table{border-collapse:collapse;width:100%;font-size:10px}th,td{border:1px solid #333;padding:2px 3px;text-align:center;white-space:nowrap}th{background:#e8ecf5}.t{text-align:center;font-weight:700;font-size:15px}.t2{text-align:center;font-weight:700;font-size:13px;margin-bottom:6px}.m{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:12px;font-weight:700;margin:4px 0}.sg{display:flex;justify-content:flex-end;margin-top:36px;font-size:12px;font-weight:700;text-align:center}";
+ var html='<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><title>Arrear Sheet</title><style>'+css+'</style></head><body onload="setTimeout(function(){window.print()},400)">'+document.getElementById("shc").innerHTML+'</body></html>';
+ try{await sv(dl,"arrear-sheet.html",html,"text/html");m("फ़ाइल सेव हो गई। इसे ब्राउज़र में खोलें, प्रिंट खुलेगा, वहाँ 'PDF के रूप में सेव करें' चुनें।")}
+ catch(e){m(e&&e.code=="declined"?"डाउनलोड रद्द किया गया।":"फ़ाइल नहीं बनी ("+(e&&(e.code||e.message)||e)+")। ऊपर Export → PDF का उपयोग करें।")}}
+if(!window.claude)document.querySelectorAll(".prb").forEach(function(e){e.style.display="inline-block"});
 pmBuild();load();if(!rows.length)rows.push(newRow());fillEmpty();
 </script></body></html>
